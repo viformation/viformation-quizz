@@ -12,7 +12,7 @@
 body{background:var(--navy);color:var(--white);font-family:'Barlow',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;}
 .bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(0,102,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,102,255,0.03) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
 .bg-glow{position:fixed;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,102,255,0.1) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none;z-index:0;}
-.wrapper{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:60px 24px 100px;}
+.wrapper{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:60px 24px 100px;}
 .header{margin-bottom:56px;animation:fadeUp 0.6s ease both;}
 .brand{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.25em;color:var(--blue);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px;}
 .brand::before{content:'';width:24px;height:2px;background:var(--blue);}
@@ -38,27 +38,55 @@ h1 .blue{color:var(--blue);}
 .btn-next{background:var(--blue);color:white;border:none;border-radius:8px;padding:14px 32px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;opacity:0.4;pointer-events:none;}
 .btn-next.enabled{opacity:1;pointer-events:all;}
 .btn-next.enabled:hover{background:#0052cc;transform:translateY(-1px);}
+
+/* RÉSULTAT */
 .resultat{display:none;animation:fadeUp 0.5s ease both;}
 .resultat.active{display:block;}
 .formation-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--green);letter-spacing:0.3em;text-transform:uppercase;margin-bottom:16px;}
-.formation-titre{font-family:'Barlow Condensed',sans-serif;font-size:clamp(26px,5vw,38px);font-weight:800;text-transform:uppercase;color:var(--white);line-height:1.1;margin-bottom:24px;}
+.formation-titre{font-family:'Barlow Condensed',sans-serif;font-size:clamp(26px,5vw,38px);font-weight:800;text-transform:uppercase;color:var(--white);line-height:1.1;margin-bottom:8px;}
 .formation-titre span{color:var(--blue);}
-.resultat-intro{font-size:15px;color:var(--gray);line-height:1.75;margin-bottom:28px;padding:22px 26px;background:var(--navy-mid);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;}
-.resultat-intro strong{color:var(--white);font-weight:500;}
+.prenom-tag{font-size:14px;color:var(--green);font-weight:600;margin-bottom:28px;display:block;}
+
+/* Analyse IA */
+.analyse-box{background:var(--navy-mid);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;padding:28px;margin-bottom:24px;}
+.analyse-box h3{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--green);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:16px;}
+.analyse-content{font-size:15px;color:var(--gray);line-height:1.85;}
+.analyse-content strong{color:var(--white);font-weight:500;}
+.analyse-content p{margin-bottom:12px;}
+.analyse-content p:last-child{margin-bottom:0;}
+
+/* Skeleton loader */
+.skeleton{background:linear-gradient(90deg,var(--navy-light) 25%,var(--navy-mid) 50%,var(--navy-light) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:4px;height:14px;margin-bottom:10px;}
+.skeleton.w80{width:80%;}
+.skeleton.w60{width:60%;}
+.skeleton.w90{width:90%;}
+.skeleton.w70{width:70%;}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Prompt box */
+.prompt-box{background:rgba(0,229,160,0.05);border:1px solid rgba(0,229,160,0.25);border-radius:12px;padding:28px;margin-bottom:24px;position:relative;}
+.prompt-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),#00b4d8);}
+.prompt-box h3{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--green);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:6px;}
+.prompt-box .prompt-subtitle{font-size:13px;color:var(--gray);margin-bottom:20px;}
+.prompt-content{font-size:14px;color:var(--white);line-height:1.75;background:rgba(0,0,0,0.2);border-radius:8px;padding:18px 20px;font-family:monospace;white-space:pre-wrap;word-break:break-word;min-height:60px;}
+.btn-copy{margin-top:14px;background:transparent;border:1px solid rgba(0,229,160,0.4);color:var(--green);border-radius:6px;padding:9px 20px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.btn-copy:hover{background:rgba(0,229,160,0.1);}
+.copied-msg{font-size:12px;color:var(--green);margin-left:10px;opacity:0;transition:opacity 0.3s;}
+.copied-msg.show{opacity:1;}
+
+/* Offre */
 .offre-box{background:rgba(0,102,255,0.08);border:1px solid rgba(0,102,255,0.3);border-radius:12px;padding:28px;margin:0 0 24px;position:relative;overflow:hidden;}
 .offre-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),#4da6ff);}
+.offre-box h3{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--blue);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:16px;}
 .offre-desc{font-size:15px;color:var(--gray);line-height:1.65;margin-bottom:20px;}
 .offre-desc strong{color:var(--white);font-weight:500;}
 .offre-items{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
 .offre-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--white);line-height:1.5;}
 .offre-item::before{content:'✓';color:var(--green);font-weight:700;font-size:13px;flex-shrink:0;margin-top:2px;}
-.offre-prix{display:flex;align-items:baseline;gap:8px;margin-bottom:20px;}
-.prix-main{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:800;color:var(--white);line-height:1;}
-.prix-detail{font-size:13px;color:var(--gray);}
 .btn-cta{display:block;width:100%;background:var(--blue);color:white;border:none;border-radius:8px;padding:18px 32px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-align:center;text-decoration:none;}
 .btn-cta:hover{background:#0052cc;transform:translateY(-2px);}
 .note-gratuit{text-align:center;font-size:13px;color:var(--green);margin-top:12px;font-weight:500;}
-.sign{margin-top:32px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.15em;color:var(--gray);text-transform:uppercase;}
+
 .footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;}
 .footer-brand{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.1em;color:var(--white);}
 .footer-brand span{color:var(--blue);}
@@ -73,7 +101,7 @@ h1 .blue{color:var(--blue);}
   <div class="header">
     <div class="brand">VI Formation</div>
     <h1>Quel est ton<br>vrai niveau<br>avec <span class="blue">l'IA ?</span></h1>
-    <p class="header-desc"><strong>3 questions · 2 minutes.</strong> Découvre quelle formation est faite pour toi selon ton profil et tes objectifs.</p>
+    <p class="header-desc"><strong>3 questions · 2 minutes.</strong> Découvre quelle formation est faite pour toi — et reçois un prompt personnalisé gratuit.</p>
   </div>
   <div class="progress-label"><span id="progress-text">Question 1 sur 3</span><span id="progress-pct">0%</span></div>
   <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
@@ -116,8 +144,8 @@ h1 .blue{color:var(--blue);}
 
   <div class="step" id="step-capture">
     <div class="step-number">Dernière étape</div>
-    <div class="step-question">Où t'envoyer ta recommandation ?</div>
-    <p style="font-size:15px;color:var(--gray);margin-bottom:28px;line-height:1.6;"><strong style="color:var(--white)">Ton profil est analysé.</strong> Laisse tes coordonnées pour recevoir ta formation recommandée et qu'on puisse te contacter si tu as des questions.</p>
+    <div class="step-question">Où t'envoyer ton analyse ?</div>
+    <p style="font-size:15px;color:var(--gray);margin-bottom:28px;line-height:1.6;"><strong style="color:var(--white)">Ton profil est prêt.</strong> Laisse tes coordonnées pour recevoir ton analyse personnalisée et ton prompt gratuit.</p>
     <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:28px;">
       <div style="display:flex;flex-direction:column;gap:6px;">
         <label style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);">Prénom <span style="color:var(--blue)">*</span></label>
@@ -130,15 +158,49 @@ h1 .blue{color:var(--blue);}
         <span id="err-email" style="color:#ff4d4d;font-size:12px;display:none;">Champ requis</span>
       </div>
     </div>
-    <button class="btn-next" id="btn-capture" onclick="showResultat()" style="opacity:0.4;pointer-events:none;width:100%;padding:16px;">Voir ma formation recommandée →</button>
+    <button class="btn-next" id="btn-capture" onclick="showResultat()" style="opacity:0.4;pointer-events:none;width:100%;padding:16px;">Générer mon analyse personnalisée ✨</button>
     <p style="text-align:center;font-size:12px;color:var(--gray);margin-top:14px;">🔒 100% confidentiel · Aucune vente forcée · Aucun spam</p>
   </div>
 
+  <!-- RÉSULTAT -->
   <div class="resultat" id="resultat">
-    <div class="formation-label">Ta formation recommandée</div>
+    <div class="formation-label">Ton profil IA</div>
     <div class="formation-titre" id="formation-titre-el"></div>
-    <div class="resultat-intro" id="resultat-intro-el"></div>
+    <span class="prenom-tag" id="prenom-tag-el"></span>
+
+    <!-- Analyse personnalisée par IA -->
+    <div class="analyse-box">
+      <h3>🎯 Ton analyse personnalisée</h3>
+      <div class="analyse-content" id="analyse-content">
+        <div class="skeleton w90"></div>
+        <div class="skeleton w80"></div>
+        <div class="skeleton w70"></div>
+        <div class="skeleton w90"></div>
+        <div class="skeleton w60"></div>
+        <div class="skeleton w80"></div>
+        <div class="skeleton w70"></div>
+        <div class="skeleton w50" style="width:50%"></div>
+      </div>
+    </div>
+
+    <!-- Prompt gratuit généré par IA -->
+    <div class="prompt-box">
+      <h3>🎁 Ton prompt gratuit</h3>
+      <p class="prompt-subtitle">Généré spécialement pour ton profil — copie-le directement dans ChatGPT</p>
+      <div class="prompt-content" id="prompt-content">
+        <div class="skeleton w90"></div>
+        <div class="skeleton w80"></div>
+        <div class="skeleton w70"></div>
+      </div>
+      <div style="display:flex;align-items:center;margin-top:14px;">
+        <button class="btn-copy" id="btn-copy" onclick="copyPrompt()" style="display:none;">📋 Copier le prompt</button>
+        <span class="copied-msg" id="copied-msg">✓ Copié !</span>
+      </div>
+    </div>
+
+    <!-- Formation recommandée -->
     <div class="offre-box">
+      <h3>📚 Ta formation recommandée</h3>
       <div class="offre-desc" id="offre-desc-el"></div>
       <div class="offre-items" id="offre-items-el"></div>
       <a class="btn-cta" href="https://viformation.vercel.app/" target="_blank">Je veux cette formation →</a>
@@ -151,16 +213,213 @@ h1 .blue{color:var(--blue);}
     <div class="footer-note">100% confidentiel · Aucune vente forcée</div>
   </div>
 </div>
+
 <script>
 const answers={q1:null,q2:null,q3:null};
-function selectSingle(el,q){document.getElementById(q+'-options').querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');answers[q]=el.dataset.value;const btn=document.getElementById('btn-'+q.replace('q',''));if(btn)btn.classList.add('enabled');}
-function nextStep(current){document.getElementById('step-'+current).classList.remove('active');document.getElementById('step-'+(current+1)).classList.add('active');updateProgress(current+1);window.scrollTo({top:0,behavior:'smooth'});}
-function updateProgress(step){const pct=Math.round(((step-1)/3)*100);document.getElementById('progress-fill').style.width=(step>3?100:pct)+'%';document.getElementById('progress-text').textContent=step<=3?'Question '+step+' sur 3':step===4?'Dernière étape':'Résultat !';document.getElementById('progress-pct').textContent=(step>3?100:pct)+'%';}
-function showCapture(){document.getElementById('step-3').classList.remove('active');document.getElementById('step-capture').classList.add('active');document.getElementById('progress-fill').style.width='90%';document.getElementById('progress-text').textContent='Dernière étape';document.getElementById('progress-pct').textContent='90%';window.scrollTo({top:0,behavior:'smooth'});}
-function checkCapture(){const p=document.getElementById('cap-prenom').value.trim();const e=document.getElementById('cap-email').value.trim();const btn=document.getElementById('btn-capture');if(p&&e){btn.style.opacity='1';btn.style.pointerEvents='all';}else{btn.style.opacity='0.4';btn.style.pointerEvents='none';}}
-function getIntro(niveau,objectif){const obj={temps:"gagner du temps et optimiser ton quotidien",contenu:"créer du contenu percutant pour tes réseaux",clients:"développer ta clientèle grâce à l'IA",tout:"intégrer l'IA dans tous les aspects de ton activité"};const o=obj[objectif]||obj['tout'];const intros={jamais:"Tu pars de zéro — et c'est une vraie opportunité. Beaucoup ont essayé seuls et se sont découragés. Toi, tu vas apprendre directement avec la bonne méthode, sans tâtonner. <strong>Voici la formation VI Formation pensée pour te lancer efficacement vers ton objectif : "+o+".</strong>",perdu:"Tu as déjà fait le premier pas en explorant l'IA — c'est plus que la majorité. Ce qu'il te manque maintenant, c'est une méthode claire pour transformer cet intérêt en résultats concrets. <strong>Voici exactement ce qu'il te faut pour "+o+".</strong>",unpeu:"Tu utilises déjà l'IA — c'est une vraie avance. Il s'agit maintenant de structurer ta pratique pour en tirer beaucoup plus. <strong>Voici la formation pour passer à la vitesse supérieure et "+o+".</strong>",ok:"Tu as déjà de solides bases — c'est clair. Ce qui fait la différence à ce stade, c'est la précision et les bons systèmes appliqués à ton activité. <strong>Voici ce qui va t'aider à "+o+" à un niveau vraiment professionnel.</strong>"};return intros[niveau]||intros['perdu'];}
-const formations={temps:{titre:"Formation <span>Initiation IA</span> & Productivité",desc:"Apprends à utiliser l'IA pour <strong>automatiser tes tâches répétitives</strong>, rédiger plus vite tes emails et documents, et récupérer du temps libre dans ta journée.",items:["Maîtriser ChatGPT pour rédiger, résumer et organiser","Identifier et automatiser les tâches qui te prennent le plus de temps","Créer une routine IA quotidienne adaptée à ton activité","10 prompts personnalisés pour ton usage"]},contenu:{titre:"Formation <span>IA</span> & Création de Contenu",desc:"Apprends à générer du <strong>contenu percutant pour tes réseaux</strong>, ne plus rester devant la page blanche, et publier régulièrement sans y passer des heures.",items:["Créer des posts, captions et scripts avec l'IA","Générer des idées et accroches stop-scroll","Construire un calendrier éditorial automatisé","10 prompts personnalisés pour tes réseaux"]},clients:{titre:"Formation <span>IA</span> & Prospection",desc:"Apprends à utiliser l'IA pour <strong>trouver des clients</strong>, rédiger des messages qui convertissent et automatiser ton suivi commercial.",items:["Rédiger des messages de prospection qui donnent des résultats","Automatiser ton suivi et tes relances","Qualifier tes prospects plus rapidement avec l'IA","10 prompts personnalisés pour ta prospection"]},tout:{titre:"Formation <span>IA Complète</span> & Intégration",desc:"Un parcours complet pour <strong>maîtriser l'IA dans tous les aspects de ton activité</strong> : productivité, contenu, prospection et automatisation.",items:["Panorama complet des outils IA pour indépendants","Cas pratiques adaptés à ton secteur précis","Stratégie d'intégration de l'IA dans ton quotidien","10 prompts personnalisés pour chaque usage"]}};
-async function showResultat(){const prenom=document.getElementById('cap-prenom').value.trim();const email=document.getElementById('cap-email').value.trim();let ok=true;if(!prenom){document.getElementById('err-prenom').style.display='block';ok=false;}else{document.getElementById('err-prenom').style.display='none';}if(!email){document.getElementById('err-email').style.display='block';ok=false;}else{document.getElementById('err-email').style.display='none';}if(!ok)return;const niveau=answers.q1||'perdu';const objectif=answers.q2||'tout';const f=formations[objectif];document.getElementById('formation-titre-el').innerHTML=f.titre;document.getElementById('resultat-intro-el').innerHTML=getIntro(niveau,objectif);document.getElementById('offre-desc-el').innerHTML=f.desc;document.getElementById('offre-items-el').innerHTML=f.items.map(i=>'<div class="offre-item">'+i+'</div>').join('');document.getElementById('step-capture').classList.remove('active');document.getElementById('resultat').classList.add('active');document.getElementById('progress-fill').style.width='100%';document.getElementById('progress-text').textContent='Résultat !';document.getElementById('progress-pct').textContent='100%';window.scrollTo({top:0,behavior:'smooth'});try{await fetch("https://formspree.io/f/maqljeko",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:"🔥 Nouveau lead — "+prenom,"Prénom":prenom,"Email":email,"Niveau":niveau,"Objectif":objectif,"Blocage":answers.q3,"Formation suggérée":f.titre.replace(/<[^>]*>/g,'')})});}catch(e){}}
+let generatedPrompt = '';
+
+function selectSingle(el,q){
+  document.getElementById(q+'-options').querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[q]=el.dataset.value;
+  const btn=document.getElementById('btn-'+q.replace('q',''));
+  if(btn)btn.classList.add('enabled');
+}
+
+function nextStep(current){
+  document.getElementById('step-'+current).classList.remove('active');
+  document.getElementById('step-'+(current+1)).classList.add('active');
+  updateProgress(current+1);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateProgress(step){
+  const pct=Math.round(((step-1)/3)*100);
+  document.getElementById('progress-fill').style.width=(step>3?100:pct)+'%';
+  document.getElementById('progress-text').textContent=step<=3?'Question '+step+' sur 3':step===4?'Dernière étape':'Résultat !';
+  document.getElementById('progress-pct').textContent=(step>3?100:pct)+'%';
+}
+
+function showCapture(){
+  document.getElementById('step-3').classList.remove('active');
+  document.getElementById('step-capture').classList.add('active');
+  document.getElementById('progress-fill').style.width='90%';
+  document.getElementById('progress-text').textContent='Dernière étape';
+  document.getElementById('progress-pct').textContent='90%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function checkCapture(){
+  const p=document.getElementById('cap-prenom').value.trim();
+  const e=document.getElementById('cap-email').value.trim();
+  const btn=document.getElementById('btn-capture');
+  if(p&&e){btn.style.opacity='1';btn.style.pointerEvents='all';}
+  else{btn.style.opacity='0.4';btn.style.pointerEvents='none';}
+}
+
+const niveauLabels = {
+  jamais: "débutant complet (jamais utilisé l'IA)",
+  perdu: "curieux mais perdu (a testé ChatGPT sans méthode)",
+  unpeu: "utilisateur occasionnel (utilise l'IA parfois, sans structure)",
+  ok: "intermédiaire (se débrouille mais manque de profondeur)"
+};
+
+const objectifLabels = {
+  temps: "gagner du temps et automatiser les tâches répétitives",
+  contenu: "créer du contenu percutant pour les réseaux sociaux",
+  clients: "trouver des clients et améliorer la prospection",
+  tout: "intégrer l'IA dans tous les aspects de son activité"
+};
+
+const blocageLabels = {
+  comprends: "ne comprend pas le fonctionnement de l'IA",
+  temps: "n'a pas pris le temps de se former correctement",
+  utile: "ne voit pas encore l'utilité concrète pour soi",
+  seul: "s'est perdu en essayant seul sans accompagnement"
+};
+
+const formations = {
+  temps: {
+    titre: "Formation <span>Initiation IA</span> & Productivité",
+    desc: "Apprends à utiliser l'IA pour <strong>automatiser tes tâches répétitives</strong>, rédiger plus vite tes emails et documents, et récupérer du temps libre dans ta journée.",
+    items: ["Maîtriser ChatGPT pour rédiger, résumer et organiser","Identifier et automatiser les tâches qui te prennent le plus de temps","Créer une routine IA quotidienne adaptée à ton activité","10 prompts personnalisés pour ton usage"]
+  },
+  contenu: {
+    titre: "Formation <span>IA</span> & Création de Contenu",
+    desc: "Apprends à générer du <strong>contenu percutant pour tes réseaux</strong>, ne plus rester devant la page blanche, et publier régulièrement sans y passer des heures.",
+    items: ["Créer des posts, captions et scripts avec l'IA","Générer des idées et accroches stop-scroll","Construire un calendrier éditorial automatisé","10 prompts personnalisés pour tes réseaux"]
+  },
+  clients: {
+    titre: "Formation <span>IA</span> & Prospection",
+    desc: "Apprends à utiliser l'IA pour <strong>trouver des clients</strong>, rédiger des messages qui convertissent et automatiser ton suivi commercial.",
+    items: ["Rédiger des messages de prospection qui donnent des résultats","Automatiser ton suivi et tes relances","Qualifier tes prospects plus rapidement avec l'IA","10 prompts personnalisés pour ta prospection"]
+  },
+  tout: {
+    titre: "Formation <span>IA Complète</span> & Intégration",
+    desc: "Un parcours complet pour <strong>maîtriser l'IA dans tous les aspects de ton activité</strong> : productivité, contenu, prospection et automatisation.",
+    items: ["Panorama complet des outils IA pour indépendants","Cas pratiques adaptés à ton secteur précis","Stratégie d'intégration de l'IA dans ton quotidien","10 prompts personnalisés pour chaque usage"]
+  }
+};
+
+function renderHTML(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/\n/g, '<br>');
+}
+
+async function callClaude(systemPrompt, userPrompt) {
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 1000,
+      messages: [{ role: "user", content: userPrompt }],
+      system: systemPrompt
+    })
+  });
+  const data = await response.json();
+  return data.content?.[0]?.text || '';
+}
+
+async function showResultat() {
+  const prenom = document.getElementById('cap-prenom').value.trim();
+  const email = document.getElementById('cap-email').value.trim();
+  let ok = true;
+  if(!prenom){document.getElementById('err-prenom').style.display='block';ok=false;}else{document.getElementById('err-prenom').style.display='none';}
+  if(!email){document.getElementById('err-email').style.display='block';ok=false;}else{document.getElementById('err-email').style.display='none';}
+  if(!ok) return;
+
+  const niveau = answers.q1 || 'perdu';
+  const objectif = answers.q2 || 'tout';
+  const blocage = answers.q3 || 'comprends';
+  const f = formations[objectif];
+
+  // Afficher le résultat
+  document.getElementById('formation-titre-el').innerHTML = f.titre;
+  document.getElementById('prenom-tag-el').textContent = `Bonjour ${prenom} 👋 — voici ton analyse complète`;
+  document.getElementById('offre-desc-el').innerHTML = f.desc;
+  document.getElementById('offre-items-el').innerHTML = f.items.map(i=>'<div class="offre-item">'+i+'</div>').join('');
+  document.getElementById('step-capture').classList.remove('active');
+  document.getElementById('resultat').classList.add('active');
+  document.getElementById('progress-fill').style.width='100%';
+  document.getElementById('progress-text').textContent='Résultat !';
+  document.getElementById('progress-pct').textContent='100%';
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  // Envoi Formspree
+  try {
+    await fetch("https://formspree.io/f/maqljeko", {
+      method: "POST",
+      headers: {"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify({
+        _subject: "🔥 Nouveau lead — " + prenom,
+        "Prénom": prenom, "Email": email,
+        "Niveau": niveau, "Objectif": objectif, "Blocage": blocage,
+        "Formation suggérée": f.titre.replace(/<[^>]*>/g,'')
+      })
+    });
+  } catch(e) {}
+
+  // Génération analyse personnalisée
+  const analysePrompt = `Tu es Virginie, formatrice en IA chez VI Formation (Belgique). Tu t'adresses directement à ${prenom} en "tu", avec un ton chaleureux, direct et bienveillant — jamais condescendant.
+
+Profil de ${prenom} :
+- Niveau avec l'IA : ${niveauLabels[niveau]}
+- Objectif principal : ${objectifLabels[objectif]}
+- Blocage identifié : ${blocageLabels[blocage]}
+
+Rédige une analyse personnalisée de 4 paragraphes (environ 200-250 mots au total) :
+1. Un diagnostic honnête de sa situation actuelle avec l'IA (ce que son profil révèle vraiment)
+2. Ce que son blocage spécifique signifie et pourquoi c'est normal et surmontable
+3. Ce que l'IA peut concrètement changer pour lui/elle par rapport à son objectif (donne 2-3 exemples très concrets)
+4. Un encouragement sincère et une recommandation claire sur la prochaine étape
+
+Utilise **gras** pour mettre en valeur les points clés. Sois précis, chaleureux et concret. Pas de bullet points — uniquement des paragraphes fluides.`;
+
+  // Génération prompt gratuit
+  const promptGratuitSystem = `Tu es expert en prompt engineering pour ChatGPT. Tu génères des prompts professionnels, précis et immédiatement utilisables.`;
+  
+  const promptGratuitUser = `Génère UN seul prompt ChatGPT professionnel et très concret pour quelqu'un dont le profil est :
+- Niveau IA : ${niveauLabels[niveau]}
+- Objectif : ${objectifLabels[objectif]}
+- Prénom : ${prenom}
+
+Le prompt doit :
+- Être directement utilisable dans ChatGPT (commence par "Tu es..." ou "Agis comme..." ou "Je veux que tu...")
+- Être adapté au niveau débutant/intermédiaire
+- Donner un résultat concret et utile pour l'objectif indiqué
+- Faire entre 80 et 150 mots
+- Inclure des crochets [à compléter] pour les parties à personnaliser
+
+Réponds UNIQUEMENT avec le prompt, rien d'autre. Pas d'introduction, pas d'explication.`;
+
+  // Lancer les deux appels en parallèle
+  const [analyseText, promptText] = await Promise.all([
+    callClaude('', analysePrompt).catch(() => `${prenom}, ton profil montre quelque chose d'intéressant : tu n'es pas en retard, tu es exactement là où sont la plupart des gens qui démarrent avec l'IA.\n\nTon blocage est le plus courant — et le plus surmontable. Ce n'est pas un manque d'intelligence, c'est un manque de méthode. L'IA ne s'apprend pas seul en tâtonnant.\n\nCe que tu veux accomplir est tout à fait réalisable avec les bons outils. Les personnes qui obtiennent des résultats concrets avec l'IA ne sont pas plus intelligentes — elles ont juste appris la bonne méthode au bon moment.\n\n**La prochaine étape pour toi** : rejoindre la session découverte du 20 mai. 2h30 pour comprendre les bases et voir exactement comment l'IA peut s'intégrer dans ton quotidien.`),
+    callClaude(promptGratuitSystem, promptGratuitUser).catch(() => `Tu es mon assistant personnel expert en productivité. Je veux que tu m'aides à [décrire ta tâche principale]. Mon contexte : je suis [ton métier/situation] et je cherche à [objectif précis]. Propose-moi une approche structurée en 3 étapes maximum, avec des exemples concrets adaptés à mon niveau débutant. Sois clair, direct et pratique. Si tu as besoin de plus d'informations, pose-moi une seule question à la fois.`)
+  ]);
+
+  // Afficher analyse
+  const analyseEl = document.getElementById('analyse-content');
+  const paragraphes = analyseText.split('\n\n').filter(p => p.trim());
+  analyseEl.innerHTML = paragraphes.map(p => `<p>${renderHTML(p)}</p>`).join('');
+
+  // Afficher prompt
+  generatedPrompt = promptText;
+  document.getElementById('prompt-content').textContent = promptText;
+  document.getElementById('btn-copy').style.display = 'inline-block';
+}
+
+function copyPrompt() {
+  navigator.clipboard.writeText(generatedPrompt).then(() => {
+    const msg = document.getElementById('copied-msg');
+    msg.classList.add('show');
+    setTimeout(() => msg.classList.remove('show'), 2000);
+  });
+}
+
 updateProgress(1);
 </script>
 </body>
